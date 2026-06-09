@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frank Marquit | Premium Certified Recovery Coach</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display for headers, Inter for premium UI layout -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons for modern aesthetic -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#D4AF37',       // Rich metallic gold
+                            goldDark: '#B49028',   // Deep bronze/gold
+                            goldLight: '#E8C86B',  // Soft cream-gold
+                            navy: '#0B1220',       // Dark premium charcoal navy
+                            slate: '#1E293B',      // Slate blue gray
+                            dark: '#070B14'        // Near pitch-black deep background
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth scrolling custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070B14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E8C86B;
+        }
+        
+        /* Blur-backdrop adjustments */
+        .glass-header {
+            background: rgba(7, 11, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.45);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-card:hover {
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Gold metallic text gradient */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF 30%, #E8C86B 70%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Border hover glows */
+        .gold-glow-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .gold-glow-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.6s ease;
+        }
+        .gold-glow-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-100 font-sans selection:bg-brand-gold selection:text-brand-dark overflow-x-hidden">
+
+    <!-- NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-header">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Brand Logo with Wing Emblem from business cards -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="relative w-10 h-10 flex items-center justify-center">
+                    <!-- Stylized SVG logo echoing the dual wings dynamic curves on Frank's business card -->
+                    <svg viewBox="0 0 100 100" class="w-full h-full fill-current text-brand-gold group-hover:scale-105 transition-transform duration-300">
+                        <path d="M20,15 C45,15 50,40 50,65 C50,40 55,15 80,15 C60,40 55,65 50,85 C45,65 40,40 20,15 Z" />
+                        <path d="M35,35 C45,45 50,55 50,65 C50,55 55,45 65,35 C55,45 53,55 50,65 C47,55 45,45 35,35 Z" opacity="0.6" />
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-lg font-bold tracking-widest text-white leading-none">FRANK MARQUIT</span>
+                    <span class="text-[10px] text-brand-gold tracking-[0.25em] font-medium mt-1">RECOVERY COACH</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-sm font-medium hover:text-brand-gold transition-colors tracking-wide">ABOUT</a>
+                <a href="#services" class="text-sm font-medium hover:text-brand-gold transition-colors tracking-wide">SERVICES</a>
+                <a href="#benefits" class="text-sm font-medium hover:text-brand-gold transition-colors tracking-wide">BENEFITS</a>
+                <a href="#pathfinder" class="text-sm font-medium hover:text-brand-gold transition-colors tracking-wide text-brand-goldLight flex items-center gap-1.5"><i class="fa-solid fa-wand-magic-sparkles text-xs"></i> PATHFINDER</a>
+                <a href="#contact" class="bg-gradient-to-r from-brand-gold to-brand-goldDark text-brand-dark px-5 py-2.5 rounded text-xs font-bold tracking-widest hover:brightness-110 transition-all gold-glow-btn shadow-lg shadow-brand-gold/10">LET'S WORK TOGETHER</a>
+            </nav>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobileMenuBtn" class="md:hidden text-slate-100 hover:text-brand-gold focus:outline-none" aria-label="Toggle Navigation Menu">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE NAVIGATION OVERLAY -->
+    <div id="mobileMenu" class="fixed inset-0 bg-brand-dark/95 z-40 hidden flex-col justify-center items-center gap-8 p-6 transition-all duration-300">
+        <button id="mobileMenuClose" class="absolute top-6 right-6 text-slate-100 hover:text-brand-gold text-2xl" aria-label="Close Navigation Menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <a href="#about" class="mobile-nav-link text-2xl font-serif text-white hover:text-brand-gold">About Frank</a>
+        <a href="#services" class="mobile-nav-link text-2xl font-serif text-white hover:text-brand-gold">Services</a>
+        <a href="#benefits" class="mobile-nav-link text-2xl font-serif text-white hover:text-brand-gold">Benefits</a>
+        <a href="#pathfinder" class="mobile-nav-link text-2xl font-serif text-brand-goldLight flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-sm"></i> Pathfinder Assessment</a>
+        <a href="#contact" class="mobile-nav-link bg-gradient-to-r from-brand-gold to-brand-goldDark text-brand-dark px-8 py-4 rounded-lg font-bold tracking-widest shadow-lg shadow-brand-gold/20">WORK WITH FRANK</a>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen pt-32 pb-20 flex items-center justify-center overflow-hidden">
+        <!-- Abstract glowing design shapes background (similar to the curves in the business card) -->
+        <div class="absolute top-0 right-0 w-[50vw] h-[50vw] bg-gradient-to-b from-brand-gold/5 via-brand-goldDark/0 to-transparent rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[40vw] h-[40vw] bg-gradient-to-t from-brand-gold/3 via-transparent to-transparent rounded-full blur-[100px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 w-full">
+            
+            <!-- Left Info Content -->
+            <div class="lg:col-span-7 flex flex-col items-start text-left">
+                <div class="inline-flex items-center gap-2 bg-brand-slate/40 border border-brand-gold/20 px-4 py-1.5 rounded-full text-xs text-brand-goldLight tracking-wider font-semibold mb-6">
+                    <span class="w-2 h-2 rounded-full bg-brand-gold animate-ping"></span>
+                    NOW BOOKING NEW CLIENTS
+                </div>
+                
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                    Take Control of <br>
+                    <span class="gold-gradient-text">Your Tomorrow.</span>
+                </h1>
+                
+                <p class="text-slate-300 text-lg sm:text-xl leading-relaxed mb-8 max-w-xl">
+                    Professional, engaging, and tailored guidance to help you navigate early recovery, maintain long-term sobriety, and achieve lasting abstinence.
+                </p>
+
+                <!-- Responsive Quick action buttons -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
+                    <a href="#contact" class="bg-gradient-to-r from-brand-gold to-brand-goldDark text-brand-dark px-8 py-4 rounded font-bold tracking-wider hover:shadow-xl hover:shadow-brand-gold/20 hover:scale-[1.02] active:scale-[0.98] transition-all text-center gold-glow-btn">
+                        <i class="fa-solid fa-calendar-check mr-2"></i>Schedule Discovery Call
+                    </a>
+                    <a href="#services" class="border border-slate-500 hover:border-brand-gold text-slate-200 hover:text-brand-gold px-8 py-4 rounded font-bold tracking-wider hover:bg-brand-slate/20 transition-all text-center">
+                        Explore Programs
+                    </a>
+                </div>
+
+                <!-- Live Counters / Mini Metrics -->
+                <div class="grid grid-cols-3 gap-6 sm:gap-10 mt-12 border-t border-brand-slate/60 pt-8 w-full max-w-lg">
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-white">100%</p>
+                        <p class="text-[11px] text-slate-400 tracking-wider uppercase mt-1">Confidential</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-white">Tailored</p>
+                        <p class="text-[11px] text-slate-400 tracking-wider uppercase mt-1">Coaching Plans</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-white">Non-Clin</p>
+                        <p class="text-[11px] text-slate-400 tracking-wider uppercase mt-1">Professional Support</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Image Card with interactive frame and styling from Frank's image file -->
+            <div class="lg:col-span-5 flex justify-center relative">
+                <!-- Floating badge 1 -->
+                <div class="absolute -top-4 -left-4 z-20 glass-card p-4 rounded shadow-2xl flex items-center gap-3 animate-float">
+                    <div class="w-10 h-10 rounded bg-brand-gold/10 flex items-center justify-center text-brand-gold text-lg">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-medium">Certified</p>
+                        <p class="text-xs font-bold text-white">Recovery Coach</p>
+                    </div>
+                </div>
+
+                <!-- Floating badge 2 -->
+                <div class="absolute -bottom-4 right-4 z-20 glass-card p-4 rounded shadow-2xl flex items-center gap-3 animate-float" style="animation-delay: 3s;">
+                    <div class="w-10 h-10 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-lg">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-medium">Safe Space</p>
+                        <p class="text-xs font-bold text-white">Zero Judgment</p>
+                    </div>
+                </div>
+
+                <!-- Premium Framed Profile Card (references coach frank.jpg) -->
+                <div class="relative w-full max-w-sm aspect-[4/5] rounded overflow-hidden group">
+                    <!-- Elegant gold line frame around the image container -->
+                    <div class="absolute inset-2 border border-brand-gold/30 rounded-lg pointer-events-none z-10 transition-all duration-500 group-hover:inset-1 group-hover:border-brand-gold"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/10 to-transparent z-10 opacity-60 group-hover:opacity-40 transition-opacity duration-300"></div>
+                    
+                    <!-- Coach Image with error fallback placeholder -->
+                    <img src="https://raw.githubusercontent.com/Creativetugs/images-website/refs/heads/main/coach%20frank.jpg" 
+                         alt="Frank Marquit - Recovery Coach" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x500/111827/D4AF37?text=Frank+Marquit'"
+                         class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+                         
+                    <!-- Overlay Text Content on bottom -->
+                    <div class="absolute bottom-6 left-6 right-6 z-20">
+                        <p class="font-serif text-2xl font-bold text-white mb-1">Frank Marquit</p>
+                        <p class="text-xs text-brand-gold tracking-widest uppercase font-medium">Professional Recovery Coach</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT & CORE MISSION SECTION -->
+    <section id="about" class="py-24 bg-brand-navy/50 relative border-t border-b border-brand-slate/40 reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Large Section Title -->
+                <div class="lg:col-span-5">
+                    <p class="text-xs tracking-[0.2em] font-semibold text-brand-gold uppercase mb-3">Philosophical Foundation</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight mb-6">
+                        Guiding You Back to Your True Purpose.
+                    </h2>
+                    <p class="text-slate-300 leading-relaxed mb-6">
+                        "A Recovery Coach assists you in facilitating positive steps towards desired change, while taking the actions necessary to achieve abstinence."
+                    </p>
+                    <div class="p-5 border-l-2 border-brand-gold bg-brand-slate/20 rounded-r">
+                        <p class="text-sm italic text-slate-300">
+                            "A trained, non-clinical professional provides personalized support, structure, and accountability for individuals navigating early recovery or long-term sobriety."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Essential Coaching Distinctions (What recovery coaching is / isn't) -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Card: Certified Experience -->
+                    <div class="glass-card p-8 rounded">
+                        <div class="w-12 h-12 rounded bg-brand-gold/10 flex items-center justify-center text-brand-gold text-xl mb-5">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2">Certified Experience</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Benefit from years of experience as a dedicated, certified recovery coach structured around practical, everyday results.
+                        </p>
+                    </div>
+
+                    <!-- Card: Empathic Guidance -->
+                    <div class="glass-card p-8 rounded">
+                        <div class="w-12 h-12 rounded bg-brand-gold/10 flex items-center justify-center text-brand-gold text-xl mb-5">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2">Thoughtful & Empathic</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            A highly professional, engaging, and tailored service that provides thoughtful space and empathetic solutions without judgment.
+                        </p>
+                    </div>
+
+                    <!-- Important Disclaimer Warning Banner embedded cleanly -->
+                    <div class="sm:col-span-2 bg-red-950/20 border border-red-500/30 rounded p-6 flex flex-col sm:flex-row gap-4 items-start sm:items-center mt-4">
+                        <div class="w-10 h-10 rounded bg-red-500/10 flex items-center justify-center text-red-400 shrink-0">
+                            <i class="fa-solid fa-circle-exclamation text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-red-200 uppercase font-semibold tracking-wider">Professional Bound Disclaimer</p>
+                            <p class="text-xs text-slate-400 mt-1">
+                                Coaching is a dedicated, non-clinical structure of personal development. It is <strong>not therapy</strong>, is <strong>not detox medical treatment</strong>, and is <strong>not an emergency / crisis service</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE PATHFINDER ASSESSMENT (WOW ELEMENT) -->
+    <section id="pathfinder" class="py-24 relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-brand-gold/5 rounded-full blur-[150px] pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-6 relative z-10 text-center">
+            
+            <p class="text-xs tracking-[0.2em] font-semibold text-brand-gold uppercase mb-3">Self-Discovery Tool</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-4">Interactive Recovery Pathfinder</h2>
+            <p class="text-slate-300 text-sm max-w-xl mx-auto mb-10">
+                Identify which section of recovery coaching fits your current lifecycle. Complete this quick 10-second pathway assessment to customize your coaching focus.
+            </p>
+
+            <!-- Diagnostic Container Box -->
+            <div class="bg-brand-navy border border-brand-gold/20 rounded-xl p-8 shadow-2xl relative">
+                
+                <!-- Step Progress Header -->
+                <div class="flex items-center justify-between mb-8 pb-4 border-b border-brand-slate/40">
+                    <span class="text-xs text-slate-400 font-mono tracking-widest" id="quizStepText">STEP 1 OF 3</span>
+                    <div class="flex gap-2">
+                        <span class="w-8 h-1.5 rounded-full bg-brand-gold" id="dot1"></span>
+                        <span class="w-8 h-1.5 rounded-full bg-brand-slate" id="dot2"></span>
+                        <span class="w-8 h-1.5 rounded-full bg-brand-slate" id="dot3"></span>
+                    </div>
+                </div>
+
+                <!-- Slide 1: Current Obstacle -->
+                <div id="quizSlide1" class="quiz-slide flex flex-col items-center">
+                    <h3 class="text-lg font-serif text-white font-semibold mb-6">What is the biggest challenge confronting your lifestyle today?</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
+                        <button onclick="selectQuizOption(1, 'REBC Addiction Recovery', 'Struggling with negative cycles, recurring patterns, and self-defeating mindset.')" 
+                                class="p-6 rounded border border-brand-slate hover:border-brand-gold bg-brand-slate/20 hover:bg-brand-slate/40 transition-all text-left group">
+                            <i class="fa-solid fa-arrows-spin text-brand-gold text-2xl mb-4 transition-transform group-hover:rotate-180 duration-500"></i>
+                            <h4 class="font-serif text-white font-bold text-base mb-1">Addictive Mindset</h4>
+                            <p class="text-xs text-slate-400">Breaking self-defeating patterns.</p>
+                        </button>
+                        <button onclick="selectQuizOption(1, 'Stress Management Skills', 'Feeling burnt out, easily overwhelmed, lacking healthy coping routines.')" 
+                                class="p-6 rounded border border-brand-slate hover:border-brand-gold bg-brand-slate/20 hover:bg-brand-slate/40 transition-all text-left group">
+                            <i class="fa-solid fa-wind text-brand-gold text-2xl mb-4"></i>
+                            <h4 class="font-serif text-white font-bold text-base mb-1">Stress & Burnout</h4>
+                            <p class="text-xs text-slate-400">Managing emotional overwhelm.</p>
+                        </button>
+                        <button onclick="selectQuizOption(1, 'Life Purpose', 'Lacking clear long-term direction, daily structure, or stable accountability.')" 
+                                class="p-6 rounded border border-brand-slate hover:border-brand-gold bg-brand-slate/20 hover:bg-brand-slate/40 transition-all text-left group">
+                            <i class="fa-solid fa-compass text-brand-gold text-2xl mb-4"></i>
+                            <h4 class="font-serif text-white font-bold text-base mb-1">Lost Direction</h4>
+                            <p class="text-xs text-slate-400">Defining goals and purpose.</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Slide 2: Ultimate Goal -->
+                <div id="quizSlide2" class="quiz-slide hidden flex flex-col items-center">
+                    <h3 class="text-lg font-serif text-white font-semibold mb-6">What is your principal objective over the next 90 days?</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
+                        <button onclick="selectQuizOption(2, 'Achieve Abstinence', 'Commit to absolute abstinence & lay recovery foundations.')" 
+                                class="p-6 rounded border border-brand-slate hover:border-brand-gold bg-brand-slate/20 hover:bg-brand-slate/40 transition-all text-left group">
+                            <i class="fa-solid fa-anchor text-brand-gold text-2xl mb-4"></i>
+                            <h4 class="font-serif text-white font-bold text-base mb-1">Solid Abstinence</h4>
+                            <p class="text-xs text-slate-400">Laying clean foundations.</p>
+                        </button>
+                        <button onclick="selectQuizOption(2, 'Improve Coping Mechanisms', 'Build natural strategies to combat stress without relying on substance.')" 
+                                class="p-6 rounded border border-brand-slate hover:border-brand-gold bg-brand-slate/20 hover:bg-brand-slate/40 transition-all text-left group">
+                            <i class="fa-solid fa-shield-cat text-brand-gold text-2xl mb-4"></i>
+                            <h4 class="font-serif text-white font-bold text-base mb-1">Mental Toughness</h4>
+                            <p class="text-xs text-slate-400">Stress relief without drinking.</p>
+                        </button>
+                        <button onclick="selectQuizOption(2, 'Establish Accountability', 'Set real daily goals, overcome obstacles and build active integrity.')" 
+                                class="p-6 rounded border border-brand-slate hover:border-brand-gold bg-brand-slate/20 hover:bg-brand-slate/40 transition-all text-left group">
+                            <i class="fa-solid fa-handshake-angle text-brand-gold text-2xl mb-4"></i>
+                            <h4 class="font-serif text-white font-bold text-base mb-1">Full Accountability</h4>
+                            <p class="text-xs text-slate-400">Achieving concrete goals.</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Results & Action Alignment -->
+                <div id="quizSlide3" class="quiz-slide hidden flex flex-col items-center text-center">
+                    <div class="w-16 h-16 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-3xl mb-4 animate-bounce">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif text-white font-semibold mb-2">Custom Program Mapped!</h3>
+                    <p class="text-sm text-slate-300 max-w-md mb-6">
+                        Based on your inputs, your recommended program alignment is:
+                    </p>
+                    
+                    <div class="bg-brand-slate/40 border border-brand-gold/30 rounded-lg p-5 mb-8 w-full max-w-md">
+                        <span class="text-xs text-brand-gold tracking-widest font-mono uppercase">RECOMMENDED FOCUS</span>
+                        <p class="text-lg font-serif text-white font-bold mt-1" id="recommendedPlanTitle">REBC Addiction Recovery</p>
+                        <p class="text-xs text-slate-400 mt-2" id="recommendedPlanDesc">Ideal for breaking self-defeating thought loops and building dynamic mental resilience under Frank's individual coaching supervision.</p>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <button onclick="resetQuiz()" class="text-slate-400 hover:text-slate-200 text-sm px-4 py-2">Restart Quiz</button>
+                        <a href="#contact" onclick="applyQuizToForm()" class="bg-gradient-to-r from-brand-gold to-brand-goldDark text-brand-dark px-6 py-3 rounded text-sm font-bold tracking-wider hover:brightness-110 shadow-lg shadow-brand-gold/10">
+                            Apply Focus to Booking &rarr;
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICE CARD SECTIONS -->
+    <section id="services" class="py-24 bg-brand-navy/30 relative border-t border-brand-slate/40 reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-xl mx-auto mb-16">
+                <p class="text-xs tracking-[0.2em] font-semibold text-brand-gold uppercase mb-3">Structured Coaching Programs</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-4">Core Coaching Services</h2>
+                <p class="text-slate-300 text-sm">
+                    Strategic, non-clinical pathways designed to systematically reshape behaviors, combat mental friction, and build lasting, positive accountability structures.
+                </p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Service 1: REBC Recovery -->
+                <div class="glass-card p-8 rounded-lg relative overflow-hidden flex flex-col justify-between group">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-brand-gold"></div>
+                    <div>
+                        <div class="w-12 h-12 rounded bg-brand-gold/10 flex items-center justify-center text-brand-gold text-xl mb-6">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-4">REBC Addiction Recovery</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                            Rational Emotive Behavior-based coaching practices designed to replace toxic loops with realistic mental safety parameters.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center gap-3 text-xs text-slate-400">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+                                Support Healthier Thinking Patterns
+                            </li>
+                            <li class="flex items-center gap-3 text-xs text-slate-400">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+                                Manage Intrusive Emotional Distress
+                            </li>
+                            <li class="flex items-center gap-3 text-xs text-slate-400">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+                                Eliminate Self-Defeating Behaviors
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#contact" onclick="preselectProgram('REBC Addiction Recovery')" class="text-xs text-brand-gold hover:text-brand-goldLight font-bold tracking-widest flex items-center gap-2 group-hover:translate-x-1 transition-transform">
+                        REQUEST INFO <i class="fa-solid fa-arrow-right-long"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2: Stress Management Skills -->
+                <div class="glass-card p-8 rounded-lg relative overflow-hidden flex flex-col justify-between group">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-brand-gold"></div>
+                    <div>
+                        <div class="w-12 h-12 rounded bg-brand-gold/10 flex items-center justify-center text-brand-gold text-xl mb-6">
+                            <i class="fa-solid fa-shield-heart"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-4">Stress Management</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                            Action-focused stress minimization tactics to restore baseline balance and avoid relapse triggers under professional pressure.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center gap-3 text-xs text-slate-400">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+                                Recognize Warning Signs & Symptoms
+                            </li>
+                            <li class="flex items-center gap-3 text-xs text-slate-400">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+                                Actionable Stress Relief Methods
+                            </li>
+                            <li class="flex items-center gap-3 text-xs text-slate-400">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+                                Active Resilience Strategies
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#contact" onclick="preselectProgram('Stress Management Skills')" class="text-xs text-brand-gold hover:text-brand-goldLight font-bold tracking-widest flex items-center gap-2 group-hover:translate-x-1 transition-transform">
+                        REQUEST INFO <i class="fa-solid fa-arrow-right-long"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3: Life Purpose -->
+                <div class="glass-card p-8 rounded-lg relative overflow-hidden flex flex-col justify-between group">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-brand-gold"></div>
+                    <div>
+                        <div class="w-12 h-12 rounded bg-brand-gold/10 flex items-center justify-center text-brand-gold text-xl mb-6">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-4">Life Purpose Alignment</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                            Post-recovery growth mapping. Clear direction planning, habit architectural changes, and strict personal metric-based reporting.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center gap-3 text-xs text-slate-400">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+                                Clarify Vision & Ultimate Purpose
+                            </li>
+                            <li class="flex items-center gap-3 text-xs text-slate-400">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+                                Structured Concrete Goal Architecture
+                            </li>
+                            <li class="flex items-center gap-3 text-xs text-slate-400">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+                                Daily Peerless Accountable Guardrails
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#contact" onclick="preselectProgram('Life Purpose')" class="text-xs text-brand-gold hover:text-brand-goldLight font-bold tracking-widest flex items-center gap-2 group-hover:translate-x-1 transition-transform">
+                        REQUEST INFO <i class="fa-solid fa-arrow-right-long"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS VS COSTS SECTION (METICULOUSLY ALIGNED TO FLYER CONTRASTS) -->
+    <section id="benefits" class="py-24 relative overflow-hidden bg-gradient-to-b from-brand-dark to-brand-navy reveal">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center max-w-xl mx-auto mb-16">
+                <p class="text-xs tracking-[0.2em] font-semibold text-brand-gold uppercase mb-3">The Transformation Matrix</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-4">Abstaining vs. Drinking</h2>
+                <p class="text-slate-300 text-sm">
+                    A clinical look at your immediate opportunities. Compare the realities of choosing absolute recovery against the mounting price of alcohol dependency.
+                </p>
+                
+                <!-- Interactive Toggle Switch -->
+                <div class="inline-flex bg-brand-slate/40 border border-brand-gold/20 p-1 rounded-full mt-8">
+                    <button id="viewDualBtn" onclick="toggleComparison('dual')" class="px-5 py-2 rounded-full text-xs font-semibold tracking-wider transition-all bg-brand-gold text-brand-dark">
+                        Dual Comparison
+                    </button>
+                    <button id="viewAbstainBtn" onclick="toggleComparison('abstain')" class="px-5 py-2 rounded-full text-xs font-semibold tracking-wider transition-all text-slate-400 hover:text-slate-200">
+                        Benefits of Abstaining Only
+                    </button>
+                </div>
+            </div>
+
+            <!-- Comparison Table Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch max-w-5xl mx-auto">
+                
+                <!-- BENEFITS SECTION (Abstaining Path) -->
+                <div id="abstainSection" class="bg-brand-slate/20 border border-emerald-500/20 hover:border-emerald-500/40 transition-all p-8 rounded-lg shadow-xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-10 h-10 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-lg">
+                            <i class="fa-solid fa-heart-circle-check"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-emerald-400 tracking-widest font-bold uppercase font-mono">CHOOSE STABILITY</span>
+                            <h3 class="font-serif text-xl font-bold text-white">Benefits of Abstaining</h3>
+                        </div>
+                    </div>
+
+                    <!-- List of positive transformations -->
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4 p-3 rounded hover:bg-brand-slate/30 transition-colors">
+                            <div class="w-6 h-6 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white font-serif">Healthier Body</p>
+                                <p class="text-xs text-slate-400 mt-1">Strengthened immune system, proper organ recovery, and restored vital baseline markers.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-3 rounded hover:bg-brand-slate/30 transition-colors">
+                            <div class="w-6 h-6 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white font-serif">Increased Energy</p>
+                                <p class="text-xs text-slate-400 mt-1">Endless fuel, clarity of mind, and regular, nourishing sleep cycles every evening.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-3 rounded hover:bg-brand-slate/30 transition-colors">
+                            <div class="w-6 h-6 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white font-serif">Increased Awareness</p>
+                                <p class="text-xs text-slate-400 mt-1">Consistent social consciousness and deliberate logic patterns in challenging situations.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-3 rounded hover:bg-brand-slate/30 transition-colors">
+                            <div class="w-6 h-6 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white font-serif">More Money Saved</p>
+                                <p class="text-xs text-slate-400 mt-1">Securing capital that can build authentic long-term net worth rather than drinking habits.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-3 rounded hover:bg-brand-slate/30 transition-colors">
+                            <div class="w-6 h-6 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white font-serif">More Time to Contribute</p>
+                                <p class="text-xs text-slate-400 mt-1">Expanding hours available for community impact, professional dreams, and close family.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-3 rounded hover:bg-brand-slate/30 transition-colors">
+                            <div class="w-6 h-6 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white font-serif">Renewed Sense of Dignity</p>
+                                <p class="text-xs text-slate-400 mt-1">Walking into any room with clean confidence, clear eyes, and active self-respect.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COSTS SECTION (Drinking Path) -->
+                <div id="drinkingSection" class="bg-brand-slate/20 border border-red-500/10 hover:border-red-500/30 transition-all p-8 rounded-lg shadow-xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-red-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-10 h-10 rounded bg-red-500/10 flex items-center justify-center text-red-400 text-lg">
+                            <i class="fa-solid fa-circle-radiation"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-red-400 tracking-widest font-bold uppercase font-mono">RISK LANDSCAPE</span>
+                            <h3 class="font-serif text-xl font-bold text-white">Costs of Drinking</h3>
+                        </div>
+                    </div>
+
+                    <!-- List of negative attributes -->
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4 p-3 rounded hover:bg-brand-slate/30 transition-colors">
+                            <div class="w-6 h-6 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-xmark text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white font-serif">Decreased Health Effects</p>
+                                <p class="text-xs text-slate-400 mt-1">Degraded liver functions, heart rate variability issues, and long-term neural degradation.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-3 rounded hover:bg-brand-slate/30 transition-colors">
+                            <div class="w-6 h-6 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-xmark text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white font-serif">Hangover Recovery Time</p>
+                                <p class="text-xs text-slate-400 mt-1">Losing crucial, productive morning hours and feeling constant systemic fatigue.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-3 rounded hover:bg-brand-slate/30 transition-colors">
+                            <div class="w-6 h-6 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-xmark text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white font-serif">Embarrassing Situations</p>
+                                <p class="text-xs text-slate-400 mt-1">Unfiltered, poorly decided interactions that continuously destroy hard-won relationships.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-3 rounded hover:bg-brand-slate/30 transition-colors">
+                            <div class="w-6 h-6 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-xmark text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white font-serif">Work Suffers</p>
+                                <p class="text-xs text-slate-400 mt-1">Unmet goals, deteriorating professional standing, and missed career alignments.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-3 rounded hover:bg-brand-slate/30 transition-colors">
+                            <div class="w-6 h-6 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-xmark text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white font-serif">Never Enough Time</p>
+                                <p class="text-xs text-slate-400 mt-1">Feeling constantly late, running behind, and lacking personal control of schedule parameters.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-3 rounded hover:bg-brand-slate/30 transition-colors">
+                            <div class="w-6 h-6 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-xmark text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white font-serif">Silent Shame</p>
+                                <p class="text-xs text-slate-400 mt-1">The crushing, dark internal cost of hiding habits from those who believe in you most.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECURE CONTACT & DISCOVERY BOOKING SECTION -->
+    <section id="contact" class="py-24 bg-brand-navy border-t border-brand-slate/40 relative reveal">
+        <div class="absolute inset-0 bg-brand-dark/40 z-0"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+                
+                <!-- Left Details Info (Re-aligning all contact numbers and CTA from the business cards) -->
+                <div class="lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <p class="text-xs tracking-[0.2em] font-semibold text-brand-gold uppercase mb-3">Initiate Action</p>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-6">Let's Work Together.</h2>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-8">
+                            Change begins with a single confident decision. Take advantage of an absolute safe, confidential discovery session to align your focus parameters. 
+                        </p>
+                        
+                        <!-- Premium Contact Details list -->
+                        <div class="space-y-6">
+                            <a href="tel:518-992-0860" class="flex items-center gap-4 group p-3 rounded border border-brand-slate hover:border-brand-gold transition-colors bg-brand-dark/40">
+                                <div class="w-10 h-10 rounded bg-brand-gold/10 flex items-center justify-center text-brand-gold text-lg shrink-0 group-hover:scale-105 transition-transform">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Call / Text Frank</p>
+                                    <p class="text-base font-bold text-white">518-992-0860</p>
+                                </div>
+                            </a>
+
+                            <a href="mailto:marquit.frank@gmail.com" class="flex items-center gap-4 group p-3 rounded border border-brand-slate hover:border-brand-gold transition-colors bg-brand-dark/40">
+                                <div class="w-10 h-10 rounded bg-brand-gold/10 flex items-center justify-center text-brand-gold text-lg shrink-0 group-hover:scale-105 transition-transform">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Direct Email</p>
+                                    <p class="text-base font-bold text-white">marquit.frank@gmail.com</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Client Promise assurance badge -->
+                    <div class="mt-12 p-6 rounded bg-brand-slate/20 border border-brand-gold/10">
+                        <h4 class="font-serif text-white font-semibold text-sm mb-2"><i class="fa-solid fa-user-shield text-brand-gold mr-2"></i>Absolute Privacy Charter</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Every telephone call, email, form submission, and coaching plan remains fully private, under the strict ethical non-disclosure promise of certified coaching bounds.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Contact Form -->
+                <div class="lg:col-span-7 bg-brand-slate/40 border border-brand-gold/20 p-8 rounded-lg shadow-2xl relative">
+                    <h3 class="font-serif text-2xl font-bold text-white mb-6">Discovery Request Session</h3>
+                    
+                    <form id="discoveryForm" onsubmit="handleFormSubmission(event)" class="space-y-6">
+                        
+                        <!-- Program Alignment auto-notice banner -->
+                        <div id="formPathfinderNotice" class="hidden bg-brand-gold/10 border border-brand-gold/40 p-4 rounded text-xs text-brand-goldLight mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-sm text-brand-gold"></i>
+                            <span>Pre-aligned with your <strong>Pathfinder Assessment</strong> choices below.</span>
+                        </div>
+
+                        <!-- Grid Name / Contact -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="form_name" class="block text-xs font-semibold tracking-wider text-slate-300 uppercase mb-2">Your Name *</label>
+                                <input type="text" id="form_name" required placeholder="John Doe" 
+                                       class="w-full bg-brand-dark border border-brand-slate/80 rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-gold transition-colors">
+                            </div>
+                            <div>
+                                <label for="form_phone" class="block text-xs font-semibold tracking-wider text-slate-300 uppercase mb-2">Phone Number *</label>
+                                <input type="tel" id="form_phone" required placeholder="518-992-0860" 
+                                       class="w-full bg-brand-dark border border-brand-slate/80 rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-gold transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="form_email" class="block text-xs font-semibold tracking-wider text-slate-300 uppercase mb-2">Email Address *</label>
+                            <input type="email" id="form_email" required placeholder="name@domain.com" 
+                                   class="w-full bg-brand-dark border border-brand-slate/80 rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-gold transition-colors">
+                        </div>
+
+                        <div>
+                            <label for="form_program" class="block text-xs font-semibold tracking-wider text-slate-300 uppercase mb-2">Coaching Interest Area</label>
+                            <select id="form_program" 
+                                    class="w-full bg-brand-dark border border-brand-slate/80 rounded px-4 py-3 text-sm text-slate-300 focus:outline-none focus:border-brand-gold transition-colors">
+                                <option value="General Discovery Consultation">Select an area...</option>
+                                <option value="REBC Addiction Recovery">REBC Addiction Recovery Program</option>
+                                <option value="Stress Management Skills">Stress Management Skills Guidance</option>
+                                <option value="Life Purpose">Life Purpose Alignment Coaching</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="form_msg" class="block text-xs font-semibold tracking-wider text-slate-300 uppercase mb-2">Your Goals / Message</label>
+                            <textarea id="form_msg" rows="4" placeholder="Briefly share any goals, current challenges, or specific needs..." 
+                                      class="w-full bg-brand-dark border border-brand-slate/80 rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-gold transition-colors"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gradient-to-r from-brand-gold to-brand-goldDark text-brand-dark py-4 rounded font-bold tracking-widest hover:brightness-110 active:scale-[0.98] transition-all gold-glow-btn">
+                            SEND SECURE REQUEST
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE SUCCESS DIALOG MODAL (Never uses alert) -->
+    <div id="successModal" class="fixed inset-0 bg-brand-dark/90 z-50 hidden flex items-center justify-center p-6 backdrop-blur-md">
+        <div class="bg-brand-navy border border-brand-gold/30 rounded-xl p-8 max-w-md w-full text-center relative shadow-2xl animate-float">
+            <div class="w-20 h-20 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">
+                <i class="fa-solid fa-envelope-circle-check"></i>
+            </div>
+            
+            <h3 class="font-serif text-2xl font-bold text-white mb-3">Discovery Call Requested</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Thank you for taking this important step. Frank will reach out confidentialy within the next 24 business hours to arrange your safe discovery connection.
+            </p>
+            
+            <div class="bg-brand-dark/60 rounded border border-brand-slate p-4 mb-8 text-left text-xs text-slate-400">
+                <p class="font-semibold text-white mb-1"><i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> What happens next?</p>
+                <ol class="list-decimal list-inside space-y-1 mt-2">
+                    <li>Confidential review of your request.</li>
+                    <li>Schedules a safe connection window.</li>
+                    <li>Aligns options strictly mapped to your terms.</li>
+                </ol>
+            </div>
+
+            <button onclick="closeSuccessModal()" class="w-full bg-gradient-to-r from-brand-gold to-brand-goldDark text-brand-dark py-3 rounded font-bold tracking-widest hover:brightness-110 transition-all">
+                CLOSE PREVIEW
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER SECTION -->
+    <footer class="bg-brand-dark border-t border-brand-slate/40 py-12 relative z-10 text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            
+            <!-- Branding/Copyright -->
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8">
+                    <svg viewBox="0 0 100 100" class="w-full h-full fill-current text-brand-gold">
+                        <path d="M20,15 C45,15 50,40 50,65 C50,40 55,15 80,15 C60,40 55,65 50,85 C45,65 40,40 20,15 Z" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="font-serif font-bold text-white tracking-widest text-sm leading-none">FRANK MARQUIT</p>
+                    <p class="text-[10px] text-brand-gold mt-1 tracking-wider">CERTIFIED RECOVERY COACH &copy; <span id="currentYear">2026</span></p>
+                </div>
+            </div>
+
+            <!-- Helpful Quick Navigation -->
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+                <a href="#services" class="hover:text-white transition-colors">Programs</a>
+                <a href="#benefits" class="hover:text-white transition-colors">Comparative Analysis</a>
+                <a href="#pathfinder" class="hover:text-white transition-colors">Pathfinder Diagnostic</a>
+                <a href="#contact" class="hover:text-white transition-colors">Secure Contact</a>
+            </div>
+
+            <!-- Legally Compliant Disclaimer for Recovery Coaching boundaries -->
+            <div class="max-w-xs text-center md:text-right text-[10px] text-slate-500 leading-normal">
+                Frank Marquit's services provide practical non-clinical recovery parameters. If you are experiencing emergency health complications, seek licensed psychiatric or medical emergency support.
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR DYNAMIC INTERACTIVE BEHAVIORS -->
+    <script>
+        // Update year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Reveal-on-scroll logic
+        const revealElements = document.querySelectorAll('.reveal');
+        const handleScrollReveal = () => {
+            revealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const isVisible = rect.top <= (window.innerHeight * 0.85);
+                if (isVisible) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', handleScrollReveal);
+        window.addEventListener('load', handleScrollReveal);
+
+        // Mobile Menu Toggling
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            mobileMenu.classList.add('flex');
+        });
+
+        const closeMobileNav = () => {
+            mobileMenu.classList.remove('flex');
+            mobileMenu.classList.add('hidden');
+        };
+
+        mobileMenuClose.addEventListener('click', closeMobileNav);
+        mobileNavLinks.forEach(link => link.addEventListener('click', closeMobileNav));
+
+        // Pathfinder Assessment Quiz Logic
+        let quizPathState = {
+            challenge: '',
+            goal: '',
+            programRecommendation: '',
+            recommendationDescription: ''
+        };
+
+        function selectQuizOption(step, selectedValue, descriptiveText) {
+            if (step === 1) {
+                quizPathState.challenge = selectedValue;
+                // Move to step 2
+                document.getElementById('quizSlide1').classList.add('hidden');
+                document.getElementById('quizSlide2').classList.remove('hidden');
+                document.getElementById('quizStepText').textContent = "STEP 2 OF 3";
+                document.getElementById('dot1').classList.replace('bg-brand-gold', 'bg-brand-slate');
+                document.getElementById('dot2').classList.replace('bg-brand-slate', 'bg-brand-gold');
+            } else if (step === 2) {
+                quizPathState.goal = selectedValue;
+                
+                // Mapped alignment algorithms
+                if (quizPathState.challenge === 'REBC Addiction Recovery' || selectedValue === 'Achieve Abstinence') {
+                    quizPathState.programRecommendation = 'REBC Addiction Recovery';
+                    quizPathState.recommendationDescription = 'Perfect for neutralizing self-defeating loops and learning foundational skills to confidently establish absolute sobriety.';
+                } else if (quizPathState.challenge === 'Stress Management Skills' || selectedValue === 'Improve Coping Mechanisms') {
+                    quizPathState.programRecommendation = 'Stress Management Skills';
+                    quizPathState.recommendationDescription = 'Provides critical tactics to identify stress indicators early, bypass toxic triggers, and establish natural release habits.';
+                } else {
+                    quizPathState.programRecommendation = 'Life Purpose';
+                    quizPathState.recommendationDescription = 'Focused on post-abstinence optimization. Clarify vision, establish accountability metrics, and design an inspiring life.';
+                }
+
+                // Render Results Step
+                document.getElementById('recommendedPlanTitle').textContent = quizPathState.programRecommendation;
+                document.getElementById('recommendedPlanDesc').textContent = quizPathState.recommendationDescription;
+                
+                document.getElementById('quizSlide2').classList.add('hidden');
+                document.getElementById('quizSlide3').classList.remove('hidden');
+                document.getElementById('quizStepText').textContent = "ASSESSMENT COMPLETED";
+                document.getElementById('dot2').classList.replace('bg-brand-gold', 'bg-brand-slate');
+                document.getElementById('dot3').classList.replace('bg-brand-slate', 'bg-brand-gold');
+            }
+        }
+
+        function resetQuiz() {
+            quizPathState = { challenge: '', goal: '', programRecommendation: '', recommendationDescription: '' };
+            document.getElementById('quizSlide3').classList.add('hidden');
+            document.getElementById('quizSlide1').classList.remove('hidden');
+            document.getElementById('quizStepText').textContent = "STEP 1 OF 3";
+            document.getElementById('dot1').classList.replace('bg-brand-slate', 'bg-brand-gold');
+            document.getElementById('dot2').classList.add('bg-brand-slate');
+            document.getElementById('dot3').classList.add('bg-brand-slate');
+        }
+
+        function applyQuizToForm() {
+            const dropdown = document.getElementById('form_program');
+            dropdown.value = quizPathState.programRecommendation;
+            document.getElementById('formPathfinderNotice').classList.remove('hidden');
+        }
+
+        // Pre-selection of service programs
+        function preselectProgram(serviceName) {
+            const dropdown = document.getElementById('form_program');
+            dropdown.value = serviceName;
+            document.getElementById('formPathfinderNotice').classList.add('hidden'); // Clear any older diagnostic flags
+        }
+
+        // Benefits vs Costs Interactive Toggle Section
+        const abstainSection = document.getElementById('abstainSection');
+        const drinkingSection = document.getElementById('drinkingSection');
+        const viewDualBtn = document.getElementById('viewDualBtn');
+        const viewAbstainBtn = document.getElementById('viewAbstainBtn');
+
+        function toggleComparison(view) {
+            if (view === 'dual') {
+                abstainSection.classList.remove('hidden');
+                drinkingSection.classList.remove('hidden');
+                viewDualBtn.className = "px-5 py-2 rounded-full text-xs font-semibold tracking-wider transition-all bg-brand-gold text-brand-dark";
+                viewAbstainBtn.className = "px-5 py-2 rounded-full text-xs font-semibold tracking-wider transition-all text-slate-400 hover:text-slate-200";
+            } else if (view === 'abstain') {
+                abstainSection.classList.remove('hidden');
+                drinkingSection.classList.add('hidden');
+                viewAbstainBtn.className = "px-5 py-2 rounded-full text-xs font-semibold tracking-wider transition-all bg-brand-gold text-brand-dark";
+                viewDualBtn.className = "px-5 py-2 rounded-full text-xs font-semibold tracking-wider transition-all text-slate-400 hover:text-slate-200";
+            }
+        }
+
+        // Secure Form Submission Handling
+        function handleFormSubmission(event) {
+            event.preventDefault();
+            // Display secure interactive Success Dialog
+            document.getElementById('successModal').classList.remove('hidden');
+            document.getElementById('successModal').classList.add('flex');
+            
+            // Clean/Reset actual input states
+            document.getElementById('discoveryForm').reset();
+            document.getElementById('formPathfinderNotice').classList.add('hidden');
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.remove('flex');
+            document.getElementById('successModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
